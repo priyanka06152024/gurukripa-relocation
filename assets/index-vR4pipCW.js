@@ -21972,22 +21972,23 @@ const Ci = [
       A.useEffect(() => {
         const o = Ci.map((d) => d.value / 100),
           c = setInterval(() => {
-            (i((d) =>
-              d.map((m, p) => {
+            i((d) => {
+              const next = d.map((m, p) => {
                 if (m < Ci[p].value) {
                   const g = m + o[p];
                   return g > Ci[p].value ? Ci[p].value : g;
                 }
                 return m;
-              }),
-            ),
-              t.every((d, m) => d >= Ci[m].value) && clearInterval(c));
+              });
+              next.every((m, p) => m >= Ci[p].value) && clearInterval(c);
+              return next;
+            });
           }, 20);
         return () => clearInterval(c);
       }, []),
       h.jsxs("section", {
         className:
-          "relative w-full py-14 px-6 bg-[#F9F9F()] text-black overflow-hidden",
+          "relative w-full py-14 px-6 bg-[#F9F9F9] text-black overflow-hidden",
         children: [
           h.jsx("svg", {
             className:
@@ -23801,10 +23802,10 @@ function KT() {
               }),
               
                  h.jsxs("a", {
-                href: "tel:+91 9009078333 ",
+                href: "tel:+919009078333",
                 className:
                   "flex items-center gap-1 hover:text-[#C62828] transition duration-200",
-                children: [h.jsx(Kg, {}), " +91  9009078333 "],
+                children: [h.jsx(Kg, {}), " +91 9009078333"],
               }),
               
               h.jsx("span", { children: "GST No: 23AEBPT8935L1Z0" }),
@@ -23826,6 +23827,10 @@ function KT() {
                 src: FT,
                 alt: "G.K Relocation Logo",
                 className: "h-14 w-auto object-contain",
+                onError: (p) => {
+                  p.currentTarget.onerror = null;
+                  p.currentTarget.src = "/assets/logo1-DYwIiweT.jpg";
+                },
               }),
             }),
             h.jsx("div", {
@@ -23990,9 +23995,9 @@ function KT() {
                   }),
 
                     h.jsxs("a", {
-                    href: "tel:+919009078333 ",
+                    href: "tel:+919009078333",
                     className: "flex items-center gap-1 hover:text-[#C62828]",
-                    children: [h.jsx(Kg, {}), " +91  9009078333 "],
+                    children: [h.jsx(Kg, {}), " +91 9009078333"],
                   }),
                   h.jsx("span", {
                     className: "mt-1",
@@ -29772,11 +29777,22 @@ const ZE = () =>
                       className: "flex items-start gap-4 text-base mb-4",
                       children: [
                         h.jsx(ST, { className: "mt-1 text-white text-2xl" }),
-                        h.jsx("div", { children: "+91 7440223233" }),
-                        h.jsx("div", { children: "+91 9009078333" }),
+                        h.jsxs("div", {
+                          className: "flex flex-col gap-1",
+                          children: [
+                            h.jsx("a", {
+                              href: "tel:+917440223233",
+                              className: "hover:underline",
+                              children: "+91 7440223233",
+                            }),
+                            h.jsx("a", {
+                              href: "tel:+919009078333",
+                              className: "hover:underline",
+                              children: "+91 9009078333",
+                            }),
+                          ],
+                        }),
                       ],
-
-                      
                     }),
                     h.jsxs("div", {
                       className: "flex items-start gap-4 text-base mb-4",
@@ -29825,7 +29841,7 @@ const ZE = () =>
                   children: h.jsxs("form", {
                     className: "w-full",
                     action:
-                      "https:helpgurukriparelocation@gmail.com",
+                      "https://formsubmit.co/helpgurukriparelocation@gmail.com",
                     method: "POST",
                     children: [
                       h.jsx("input", {
@@ -29836,7 +29852,10 @@ const ZE = () =>
                       h.jsx("input", {
                         type: "hidden",
                         name: "_next",
-                        value: "https://gkpackers.in",
+                        value:
+                          typeof window < "u"
+                            ? window.location.origin
+                            : "https://gkpackers.in",
                       }),
                       h.jsxs("div", {
                         className: "flex flex-col md:flex-row gap-8 mb-8",
@@ -29888,8 +29907,9 @@ const ZE = () =>
                             type: "tel",
                             name: "phone",
                             required: !0,
-                            placeholder: "+91 ",
-                            pattern: "[0-9]{10}",
+                            placeholder: "+91 7440223233",
+                            pattern: "[+]?[0-9\\s-]{10,15}",
+                            title: "Enter a valid 10-digit mobile number",
                             className:
                               "w-full border-b-2 border-gray-300 focus:border-[#B21B27] outline-none py-3 text-base",
                           }),
@@ -30031,6 +30051,11 @@ function $E() {
             transition: { delay: 0.9, duration: 1 },
             className: "mt-6",
             children: h.jsx("button", {
+              type: "button",
+              onClick: () => {
+                const el = document.getElementById("gallery-grid");
+                el && el.scrollIntoView({ behavior: "smooth" });
+              },
               className:
                 "bg-[#C62828] hover:bg-[#a91d1d] text-white px-6 py-3 rounded-md font-semibold shadow-md transition duration-300",
               children: "View Our Gallery",
@@ -30123,6 +30148,7 @@ function l5() {
             ],
           }),
           h.jsx("div", {
+            id: "gallery-grid",
             className:
               "relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6",
             children: Ni.map((p, g) =>
@@ -30428,10 +30454,12 @@ function m5() {
       (r(m), c(!0));
     };
   return h.jsxs("section", {
-    className: "min-h-screen flex bg-white text-gray-900 font-[Poppins]",
+    className:
+      "min-h-screen flex flex-col md:flex-row bg-white text-gray-900 font-[Poppins]",
     children: [
       h.jsxs("aside", {
-        className: "w-1/4 bg-black text-white p-5 space-y-4 overflow-y-auto",
+        className:
+          "w-full md:w-1/4 bg-black text-white p-5 space-y-4 overflow-y-auto",
         children: [
           h.jsx("h2", {
             className: "text-xl font-bold mb-4 border-b border-gray-600 pb-2",
@@ -30454,17 +30482,18 @@ function m5() {
         ],
       }),
       h.jsx("main", {
-        className: "w-3/4 p-10 space-y-6 bg-white",
+        className: "w-full md:w-3/4 p-4 sm:p-6 md:p-8 space-y-6 bg-white",
         children: h.jsxs("div", {
-          className: "flex items-start gap-8",
+          className: "flex flex-col md:flex-row items-start gap-8",
           children: [
             h.jsx("img", {
               src: t.image,
               alt: t.category,
-              className: "w-1/2 rounded-lg shadow-lg border border-gray-200",
+              className:
+                "w-full md:w-1/2 rounded-lg shadow-lg border border-gray-200",
             }),
             h.jsxs("div", {
-              className: "w-1/2",
+              className: "w-full md:w-1/2",
               children: [
                 h.jsx("h2", {
                   className: "text-3xl font-bold text-red-600 mb-4",
@@ -30889,7 +30918,7 @@ function v5() {
             className: "text-blue-600 underline",
             target: "_blank",
             rel: "noopener noreferrer",
-            children: "https://helpgurukriparelocation@gmail.com",
+            children: "https://gurukirparelocation.in",
           }),
           ") is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind — express or implied — regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the site.",
         ],
@@ -31061,8 +31090,9 @@ const S5 = () => {
       children: [
         h.jsx("a", {
           href: "tel:+917440223233",
+          "aria-label": "Call +91 7440223233",
           className:
-            "w-12 h-12 flex items-center justify-center rounded-full bg-green-500 text-white shadow-lg hover:bg-green-600 transition duration-300",
+            "w-12 h-12 flex items-center justify-center rounded-full bg-[#E53935] text-white shadow-lg hover:bg-[#D32F2F] transition duration-300",
           children: h.jsx(Sd, { size: 20 }),
         }),
         h.jsx("a", {
@@ -31403,7 +31433,10 @@ const C5 = ({ isOpen: t, onClose: i }) =>
                   h.jsx("input", {
                     type: "hidden",
                     name: "_next",
-                    value: "https://gkpackers.in",
+                    value:
+                      typeof window < "u"
+                        ? window.location.origin
+                        : "https://gkpackers.in",
                   }),
                   h.jsx("input", {
                     name: "name",
@@ -31414,6 +31447,7 @@ const C5 = ({ isOpen: t, onClose: i }) =>
                   }),
                   h.jsx("input", {
                     name: "mobile",
+                    type: "tel",
                     required: !0,
                     placeholder: "Mobile Number",
                     className:
