@@ -29728,9 +29728,69 @@ const ZE = () =>
           }),
         }),
       ],
-    }),
-  QE = () =>
-    h.jsxs(h.Fragment, {
+    });
+const sF = "helpgurukriparelocation@gmail.com";
+function uF({ subject: t, sourcePage: i }) {
+  const [s, r] = A.useState(!1),
+    [o, c] = A.useState(null),
+    d = A.useRef(!1),
+    m = async (p) => {
+      if ((p.preventDefault(), d.current)) return;
+      const g = p.currentTarget;
+      if (!g.checkValidity()) {
+        g.reportValidity();
+        return;
+      }
+      ((d.current = !0), r(!0), c(null));
+      try {
+        const v = new FormData(g),
+          y = {};
+        (v.forEach((b, T) => {
+          T.startsWith("_") || (y[T] = typeof b == "string" ? b.trim() : b);
+        }),
+          (y._subject = t),
+          (y._template = "table"),
+          (y._captcha = "false"),
+          (y.sourcePage = i),
+          y.email && (y._replyto = y.email));
+        const b = await fetch(`https://formsubmit.co/ajax/${sF}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(y),
+          }),
+          T = await b.json().catch(() => ({}));
+        if (!b.ok || (T && T.success !== !0 && T.success !== "true"))
+          throw new Error(
+            (T && T.message) ||
+              "Unable to submit your enquiry right now. Please try again or call +91 7440223233.",
+          );
+        (g.reset(),
+          c({
+            type: "success",
+            text: "Thank you! Your enquiry has been submitted successfully. Our team will contact you shortly.",
+          }));
+      } catch (v) {
+        c({
+          type: "error",
+          text:
+            (v && v.message) ||
+            "Network error while sending your enquiry. Please try again or call +91 7440223233.",
+        });
+      } finally {
+        ((d.current = !1), r(!1));
+      }
+    };
+  return { submitting: s, status: o, setStatus: c, handleSubmit: m };
+}
+const QE = () => {
+  const { submitting: t, status: i, handleSubmit: s } = uF({
+    subject: "New Contact Enquiry - Gurukirpa Relocation",
+    sourcePage: "Contact Us Page",
+  });
+  return h.jsxs(h.Fragment, {
       children: [
         h.jsxs("section", {
           className:
@@ -29840,10 +29900,20 @@ const ZE = () =>
                   className: "px-8 py-12 md:w-1/2 w-full",
                   children: h.jsxs("form", {
                     className: "w-full",
-                    action:
-                      "https://formsubmit.co/helpgurukriparelocation@gmail.com",
+                    action: `https://formsubmit.co/${sF}`,
                     method: "POST",
+                    onSubmit: s,
                     children: [
+                      h.jsx("input", {
+                        type: "hidden",
+                        name: "_subject",
+                        value: "New Contact Enquiry - Gurukirpa Relocation",
+                      }),
+                      h.jsx("input", {
+                        type: "hidden",
+                        name: "_template",
+                        value: "table",
+                      }),
                       h.jsx("input", {
                         type: "hidden",
                         name: "_captcha",
@@ -29988,12 +30058,18 @@ const ZE = () =>
                           }),
                         ],
                       }),
+                      i &&
+                        h.jsx("div", {
+                          role: "status",
+                          className: `mb-4 ${i.type === "success" ? "form-status-success" : "form-status-error"}`,
+                          children: i.text,
+                        }),
                       h.jsx("div", {
                         children: h.jsx("button", {
                           type: "submit",
-                          className:
-                            "bg-[#B21B27] text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-[#98131f] transition duration-300",
-                          children: "Send Message",
+                          disabled: t,
+                          className: `bg-[#B21B27] text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-[#98131f] transition duration-300 ${t ? "form-submit-disabled" : ""}`,
+                          children: t ? "Sending..." : "Send Message",
                         }),
                       }),
                     ],
@@ -30005,8 +30081,9 @@ const ZE = () =>
         }),
         h.jsx(ZE, {}),
       ],
-    }),
-  WE = "https://www.gkpackers.in/assets/galleryhero-D2DewebF.jpg";
+    });
+};
+const WE = "https://www.gkpackers.in/assets/galleryhero-D2DewebF.jpg";
 function $E() {
   return h.jsxs("section", {
     className:
@@ -31374,46 +31451,59 @@ function j5() {
     ],
   });
 }
-const C5 = ({ isOpen: t, onClose: i }) =>
-    t
-      ? h.jsx("div", {
-          className:
-            "fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] px-3 sm:px-4",
-          children: h.jsxs(oe.div, {
-            initial: { opacity: 0, scale: 0.85 },
-            animate: { opacity: 1, scale: 1 },
-            transition: { duration: 0.35, ease: "easeOut" },
-            className: `relative w-full max-w-md sm:max-w-lg md:max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#C62828]/20 
+const C5 = ({ isOpen: t, onClose: i }) => {
+  const {
+    submitting: s,
+    status: r,
+    setStatus: o,
+    handleSubmit: c,
+  } = uF({
+    subject: "New Gurukirpa Relocation Quote",
+    sourcePage: "Relocation Quote Popup",
+  });
+  return t
+    ? h.jsx("div", {
+        className:
+          "fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] px-3 sm:px-4",
+        children: h.jsxs(oe.div, {
+          initial: { opacity: 0, scale: 0.85 },
+          animate: { opacity: 1, scale: 1 },
+          transition: { duration: 0.35, ease: "easeOut" },
+          className: `relative w-full max-w-md sm:max-w-lg md:max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#C62828]/20 
                    p-4 sm:p-6 md:p-8
                    max-h-[90vh] sm:max-h-[85vh] md:max-h-[80vh] overflow-y-auto`,
-            children: [
-              h.jsx("button", {
-                onClick: i,
-                className:
-                  "absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-700 hover:text-[#C62828] transition",
-                children: h.jsx(oy, { size: 20 }),
-              }),
-              h.jsxs("h2", {
-                className:
-                  "text-2xl sm:text-3xl font-light text-center text-[#1C1C1C]",
-                children: [
-                  "Get Your ",
-                  h.jsx("span", {
-                    className: "text-[#C62828]",
-                    children: "Relocation Quote",
-                  }),
-                ],
-              }),
-              h.jsx("p", {
-                className:
-                  "text-center text-gray-600 mt-1 mb-6 text-xs sm:text-sm",
-                children:
-                  "Gurukirpa Packers & Movers – Professional & Trusted Services",
-              }),
-              h.jsxs("form", {
-                action: "https://formsubmit.co/gkpackers@gmail.com",
-                method: "POST",
-                className: "grid grid-cols-2 gap-3 w-full",
+          children: [
+            h.jsx("button", {
+              type: "button",
+              onClick: () => {
+                (o(null), i());
+              },
+              className:
+                "absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-700 hover:text-[#C62828] transition",
+              children: h.jsx(oy, { size: 20 }),
+            }),
+            h.jsxs("h2", {
+              className:
+                "text-2xl sm:text-3xl font-light text-center text-[#1C1C1C]",
+              children: [
+                "Get Your ",
+                h.jsx("span", {
+                  className: "text-[#C62828]",
+                  children: "Relocation Quote",
+                }),
+              ],
+            }),
+            h.jsx("p", {
+              className:
+                "text-center text-gray-600 mt-1 mb-6 text-xs sm:text-sm",
+              children:
+                "Gurukirpa Packers & Movers – Professional & Trusted Services",
+            }),
+            h.jsxs("form", {
+              action: `https://formsubmit.co/${sF}`,
+              method: "POST",
+              onSubmit: c,
+              className: "grid grid-cols-2 gap-3 w-full",
                 children: [
                   h.jsx("input", {
                     type: "hidden",
@@ -31449,6 +31539,8 @@ const C5 = ({ isOpen: t, onClose: i }) =>
                     name: "mobile",
                     type: "tel",
                     required: !0,
+                    pattern: "[+]?[0-9\\s-]{10,15}",
+                    title: "Enter a valid 10-digit mobile number",
                     placeholder: "Mobile Number",
                     className:
                       "border border-gray-300 rounded-lg p-3 text-sm w-full focus:border-[#C62828] focus:ring-1 focus:ring-[#C62828]/30 transition",
@@ -31530,19 +31622,26 @@ const C5 = ({ isOpen: t, onClose: i }) =>
                       }),
                     ],
                   }),
+                  r &&
+                    h.jsx("div", {
+                      role: "status",
+                      className: `col-span-2 ${r.type === "success" ? "form-status-success" : "form-status-error"}`,
+                      children: r.text,
+                    }),
                   h.jsx("button", {
                     type: "submit",
-                    className:
-                      "col-span-2 bg-[#C62828] text-white py-3 rounded-lg text-sm font-medium hover:bg-[#a11b1b] transition shadow-md w-full",
-                    children: "Submit Quote",
+                    disabled: s,
+                    className: `col-span-2 bg-[#C62828] text-white py-3 rounded-lg text-sm font-medium hover:bg-[#a11b1b] transition shadow-md w-full ${s ? "form-submit-disabled" : ""}`,
+                    children: s ? "Submitting..." : "Submit Quote",
                   }),
                 ],
               }),
             ],
           }),
         })
-      : null,
-  N5 = () => {
+      : null;
+};
+const N5 = () => {
     const [t, i] = A.useState(!1);
     return (
       A.useEffect(() => {
